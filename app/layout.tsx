@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Urbanist } from "next/font/google";
+import { Lexend_Deca } from "next/font/google";
 import "@/app/globals.css";
 import { APP_NAME, APP_DESCRIPTION, SERVER_URL } from "@/lib/constants";
 import { ThemeProvider } from "next-themes";
 
-const urbanist = Urbanist({
+const lexen_deca = Lexend_Deca({
   subsets: ["latin"],
 });
 
@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${urbanist.className}  antialiased`}>
+      {/* <body className={`${lexen_deca.className}  antialiased`}>
         <ThemeProvider
           attribute='class'
           defaultTheme='light'
@@ -32,6 +32,17 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+        </ThemeProvider>
+      </body> */}
+
+      <body className={`${lexen_deca.className} antialiased`}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <main className="max-w-8xl mx-auto px-4">{children}</main>
         </ThemeProvider>
       </body>
     </html>
